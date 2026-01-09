@@ -1,5 +1,19 @@
 #include <Arduino.h>
+int FlashingPin = 13;
+int timeDelay = 1000;
 
+//class TotalNumber{
+
+//public:
+  
+  //int TotalNumberAdded() {
+    //Serial.print((FlashingPin + timeDelay)/100);
+  //}
+
+  
+//};
+
+int randomNumericalDigit = random(0,100);
 void setup(){
   Serial.begin(9600);
   pinMode(13,OUTPUT);
@@ -7,10 +21,11 @@ void setup(){
 
 void loop(){
   Serial.print("  The LED is On  //" );
-  digitalWrite(13,HIGH);
-  delay(1000);
+  digitalWrite(FlashingPin,HIGH);
+  delay(timeDelay);
   Serial.print("  The LED is Off  //");
-  digitalWrite(13,LOW);
-  delay(1000);
+  digitalWrite(FlashingPin,LOW);
+  delay(timeDelay);
+  Serial.print((randomNumericalDigit*(FlashingPin + timeDelay))/100) + "      ";
 }
 
